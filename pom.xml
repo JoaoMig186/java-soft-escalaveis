@@ -8,7 +8,7 @@
 		<version>4.0.2</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.tp1-spring-boot</groupId>
+	<groupId>com.tp1-spring-boot</groupId>r
 	<artifactId>registro-oficial-guilda</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>registro-oficial-guilda</name>

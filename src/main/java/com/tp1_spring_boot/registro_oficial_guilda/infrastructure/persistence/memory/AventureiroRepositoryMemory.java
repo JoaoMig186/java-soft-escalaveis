@@ -5,6 +5,7 @@ import com.tp1_spring_boot.registro_oficial_guilda.domain.enums.ClasseAventureir
 import com.tp1_spring_boot.registro_oficial_guilda.repository.AventureiroRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.context.annotation.Profile;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Repository;
 
 import java.lang.reflect.Field;
@@ -25,8 +26,9 @@ public class AventureiroRepositoryMemory implements AventureiroRepository {
             Aventureiro a = Aventureiro.criar(
                     "Aventureiro " + i,
                     ClasseAventureiro.GUERREIRO,
-                    i
+                    (i % 10) + 1
             );
+
             setId(a);
             banco.add(a);
         }
@@ -34,8 +36,16 @@ public class AventureiroRepositoryMemory implements AventureiroRepository {
 
     @Override
     public Aventureiro save(Aventureiro aventureiro) {
-        setId(aventureiro);
+
+        if (aventureiro.getId() == null) {
+            setId(aventureiro);
+            banco.add(aventureiro);
+            return aventureiro;
+        }
+
+        banco.removeIf(a -> a.getId().equals(aventureiro.getId()));
         banco.add(aventureiro);
+
         return aventureiro;
     }
 
@@ -44,6 +54,39 @@ public class AventureiroRepositoryMemory implements AventureiroRepository {
         return banco.stream()
                 .filter(a -> a.getId().equals(id))
                 .findFirst();
+    }
+
+    @Override
+    public Page<Aventureiro> findAll(
+            ClasseAventureiro classe,
+            Boolean ativo,
+            Integer nivelMinimo,
+            int page,
+            int size
+    ) {
+
+        List<Aventureiro> filtrados = banco.stream()
+                .filter(a -> classe == null || a.getClasse().equals(classe))
+                .filter(a -> ativo == null || a.isAtivo() == ativo)
+                .filter(a -> nivelMinimo == null || a.getNivel() >= nivelMinimo)
+                .toList();
+
+        int start = page * size;
+        int end = Math.min(start + size, filtrados.size());
+
+        List<Aventureiro> conteudo;
+
+        if (start >= filtrados.size()) {
+            conteudo = List.of();
+        } else {
+            conteudo = filtrados.subList(start, end);
+        }
+
+        return new org.springframework.data.domain.PageImpl<>(
+                conteudo,
+                org.springframework.data.domain.PageRequest.of(page, size),
+                filtrados.size()
+        );
     }
 
     private void setId(Aventureiro a) {
