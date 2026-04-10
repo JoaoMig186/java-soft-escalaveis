@@ -1,6 +1,6 @@
 package com.tp1_spring_boot.registro_oficial_guilda.dto.request;
 
-import com.tp1_spring_boot.registro_oficial_guilda.domain.enums.EspecieCompanheiro;
+import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.enums.EspecieCompanheiro;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
