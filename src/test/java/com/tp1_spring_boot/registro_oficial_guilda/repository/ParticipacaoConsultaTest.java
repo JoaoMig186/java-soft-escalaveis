@@ -4,7 +4,6 @@ import com.tp1_spring_boot.registro_oficial_guilda.application.service.Participa
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.Participacao;
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.enums.StatusMissao;
 import com.tp1_spring_boot.registro_oficial_guilda.dto.response.RankingParticipacaoResponse;
-import com.tp1_spring_boot.registro_oficial_guilda.infrastructure.persistence.jpa.MissaoRepository;
 import com.tp1_spring_boot.registro_oficial_guilda.infrastructure.persistence.jpa.ParticipacaoRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -29,13 +28,11 @@ class ParticipacaoConsultaTest {
     @Autowired
     private ParticipacaoRepository participacaoRepository;
 
-    @Autowired
-    private MissaoRepository missaoRepository;
 
     @Test
     @DisplayName("Deve retornar a ultima participacao do aventureiro corretamente")
     void deveRetornarUltimaParticipacaoAventureiro() {
-        Optional<Participacao> resultado = participacaoRepository.findFirstByAventureiro_IdOrderByDataRegistroDesc(1L);
+        Optional<Participacao> resultado = participacaoRepository.findFirstByAventureiro_IdOrderByDataRegistroDesc(5L);
         assertThat(resultado).isNotNull();
         assertThat(resultado).isNotEmpty();
     }
@@ -44,7 +41,7 @@ class ParticipacaoConsultaTest {
     @DisplayName("Deve retornar ranking por período com missões concluídas")
     void deveRetornarRankingPorPeriodoComMissoesConcluidas() {
 
-        Long organizacaoId = 2L;
+        Long organizacaoId = 1L;
         LocalDateTime dataInicio = LocalDateTime.of(2026, 4, 1, 0, 0);
         LocalDateTime dataFim = LocalDateTime.of(2026, 4, 30, 23, 59, 59);
 

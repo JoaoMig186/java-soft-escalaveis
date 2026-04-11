@@ -12,48 +12,48 @@ import java.io.IOException;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = "/produtos/busca")
+@RequestMapping(value = "/produtos")
 @RequiredArgsConstructor
 public class ProdutoDocumentController {
 
     private final ProdutoDocumentService produtoDocumentService;
 
-    @GetMapping("/multicampos")
+    @GetMapping("/busca/multicampos")
     public List<ProdutoDocumentResponse> buscar(@RequestParam String termo) throws IOException {
         return produtoDocumentService.buscarProdutosPorTermo(termo);
     }
 
-    @GetMapping("/nome")
+    @GetMapping("/busca/nome")
     public List<ProdutoDocumentResponse> buscarPorNome(@RequestParam String termo) throws IOException {
         return produtoDocumentService.buscarProdutosPorNome(termo);
     }
 
-    @GetMapping("/descricao")
+    @GetMapping("/busca/descricao")
     public List<ProdutoDocumentResponse> buscarPorDescricao(@RequestParam String termo) throws IOException {
         return produtoDocumentService.buscarProdutosPorDescricao(termo);
     }
 
-    @GetMapping("/frase")
+    @GetMapping("/busca/frase")
     public List<ProdutoDocumentResponse> buscarPorFraseExata(@RequestParam String termo) throws IOException {
         return produtoDocumentService.buscarProdutosPorFraseExata(termo);
     }
 
-    @GetMapping("/fuzzy")
+    @GetMapping("/busca/fuzzy")
     public List<ProdutoDocumentResponse> buscarFuzzy(@RequestParam String termo) throws IOException {
         return produtoDocumentService.buscarProdutosPorFuzzy(termo);
     }
 
-    @GetMapping("/fillter")
+    @GetMapping("/busca/fillter")
     public List<ProdutoDocumentResponse> buscarDescricaoCategoria(@RequestParam String termo, @RequestParam String cat) throws IOException {
         return produtoDocumentService.buscarProdutosPorDescricaoEcategoria(termo, cat);
     }
 
-    @GetMapping("/faixa-preco")
+    @GetMapping("/busca/faixa-preco")
     public List <ProdutoDocumentResponse> buscarFaixaPreco(@RequestParam double min, @RequestParam double max) throws IOException {
         return produtoDocumentService.buscaPorFaixaDePreco(min, max);
     }
 
-    @GetMapping("/avancada")
+    @GetMapping("/busca/avancada")
     public List<ProdutoDocumentResponse> buscaAvancada(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String raridade,
