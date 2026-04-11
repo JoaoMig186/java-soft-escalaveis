@@ -1,11 +1,13 @@
 package com.tp1_spring_boot.registro_oficial_guilda.controller;
 
 import com.tp1_spring_boot.registro_oficial_guilda.application.service.MissaoService;
+import com.tp1_spring_boot.registro_oficial_guilda.application.service.PainelTaticoMissaoService;
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.enums.StatusMissao;
 import com.tp1_spring_boot.registro_oficial_guilda.dto.request.CriarMissaoRequest;
 import com.tp1_spring_boot.registro_oficial_guilda.dto.response.missao.DetalheMissaoResponse;
 import com.tp1_spring_boot.registro_oficial_guilda.dto.response.missao.RelatorioMissaoResponse;
 import com.tp1_spring_boot.registro_oficial_guilda.dto.response.missao.ResumoMissaoResponse;
+import com.tp1_spring_boot.registro_oficial_guilda.dto.response.missao.TopMissoesResponse;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -21,9 +23,11 @@ import java.util.List;
 public class MissaoController {
 
     private final MissaoService service;
+    private final PainelTaticoMissaoService painelTaticoMissaoService;
 
-    public MissaoController(MissaoService service) {
+    public MissaoController(MissaoService service, PainelTaticoMissaoService painelTaticoMissaoService) {
         this.service = service;
+        this.painelTaticoMissaoService = painelTaticoMissaoService;
     }
 
     @GetMapping
@@ -112,6 +116,13 @@ public class MissaoController {
                         dataInicio,
                         dataFim
                 )
+        );
+    }
+
+    @GetMapping("/top-missoes")
+    public ResponseEntity<List<TopMissoesResponse>> topMissoes() {
+        return ResponseEntity.ok(
+                painelTaticoMissaoService.buscarTopMissoes()
         );
     }
 }

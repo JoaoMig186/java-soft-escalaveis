@@ -6,5 +6,7 @@ public enum PapelMissao {
     COMBATENTE,
     SUPORTE,
     CURANDEIRO,
-    EXPLORADOR
+    EXPLORADOR,
+    DEFESA,
+    ATAQUE
 }

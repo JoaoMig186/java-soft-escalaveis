@@ -15,13 +15,20 @@ import java.util.List;
 import java.util.Objects;
 
 @Entity
-@Table(name = "missoes", schema = "aventura")
+@Table(name = "missao", schema = "operacoes")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Missao {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "missao_id_seq")
+    @SequenceGenerator(
+            name = "missao_id_seq",
+            sequenceName = "operacoes.missao_id_seq",
+            allocationSize = 1
+    )
+    @Column(name = "id")
+
     private Long id;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
@@ -40,7 +47,7 @@ public class Missao {
     @Column(nullable = false)
     private StatusMissao status;
 
-    @Column(nullable = false, updatable = false)
+    @Column(name="data_criacao", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     private LocalDateTime dataInicio;

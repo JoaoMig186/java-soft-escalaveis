@@ -1,6 +1,7 @@
 package com.tp1_spring_boot.registro_oficial_guilda.controller;
 
 import com.tp1_spring_boot.registro_oficial_guilda.application.service.ParticipacaoService;
+import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.ParticipacaoId;
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.enums.StatusMissao;
 import com.tp1_spring_boot.registro_oficial_guilda.dto.request.CriarParticipacaoRequest;
 import com.tp1_spring_boot.registro_oficial_guilda.dto.response.RankingParticipacaoResponse;
@@ -27,7 +28,7 @@ public class ParticipacaoController {
     public ResponseEntity<Void> criar(
             @Valid @RequestBody CriarParticipacaoRequest request
     ) {
-        Long id = service.adicionarParticipacao(
+        ParticipacaoId id = service.adicionarParticipacao(
                 request.missaoId(),
                 request.aventureiroId(),
                 request.papel(),

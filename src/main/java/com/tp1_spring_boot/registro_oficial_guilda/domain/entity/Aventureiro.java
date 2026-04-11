@@ -15,12 +15,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "aventureiros", schema = "aventura")
+@Table(name = "aventureiro", schema = "operacoes")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 public class Aventureiro {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "aventureiro_id_seq")
+    @SequenceGenerator(
+            name = "aventureiro_id_seq",
+            sequenceName = "operacoes.aventureiro_id_seq",
+            allocationSize = 1
+    )
+    @Column(name = "id")
     private Long id;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
@@ -29,7 +35,7 @@ public class Aventureiro {
 
     @NotNull
     @ManyToOne(optional = false)
-    @JoinColumn(name = "usuario_id")
+    @JoinColumn(name = "usuario_cadastro_id")
     private Usuario usuario;
 
     @NotNull
@@ -54,11 +60,11 @@ public class Aventureiro {
     private Companheiro companheiro;
 
     @NotNull
-    @Column(nullable = false)
+    @Column(name="data_criacao", nullable = false)
     private LocalDateTime createdAt;
 
     @NotNull
-    @Column(nullable = false)
+    @Column(name="data_atualizacao", nullable = false)
     private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "aventureiro", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)

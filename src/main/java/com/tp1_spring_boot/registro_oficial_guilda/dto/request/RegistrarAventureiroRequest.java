@@ -16,7 +16,7 @@ public record RegistrarAventureiroRequest(
         Long usuarioId,
 
         @NotBlank(message = "Nome é obrigatório")
-        @Size(min = 3, max = 120, message = "Nome deve ter entre 3 e 120 caracteres")
+        @Size(max = 120, message = "Nome deve ter no máximo 120 caracteres")
         String nome,
 
         @NotNull(message = "Classe é obrigatória")

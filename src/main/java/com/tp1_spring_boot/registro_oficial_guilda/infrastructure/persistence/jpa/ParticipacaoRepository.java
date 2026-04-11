@@ -1,6 +1,7 @@
 package com.tp1_spring_boot.registro_oficial_guilda.infrastructure.persistence.jpa;
 
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.Participacao;
+import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.ParticipacaoId;
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.enums.StatusMissao;
 import com.tp1_spring_boot.registro_oficial_guilda.dto.response.RankingParticipacaoResponse;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,10 +11,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-public interface ParticipacaoRepository extends JpaRepository<Participacao, Long> {
-    boolean existsByMissaoIdAndAventureiroId(Long missaoId, Long aventureiroId);
+public interface ParticipacaoRepository extends JpaRepository<Participacao, ParticipacaoId> {
+    boolean existsByMissao_IdAndAventureiro_Id(Long missaoId, Long aventureiroId);
 
-    Optional<Participacao> findFirstByAventureiroIdOrderByDataRegistroDesc(Long aventureiroId);
+    Optional<Participacao> findFirstByAventureiro_IdOrderByDataRegistroDesc(Long aventureiroId);
 
     @Query("""
     select new com.tp1_spring_boot.registro_oficial_guilda.dto.response.RankingParticipacaoResponse(

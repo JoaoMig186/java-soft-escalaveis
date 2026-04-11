@@ -13,8 +13,8 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(
-        name = "participacoes",
-        schema = "aventura",
+        name = "participacao_missao",
+        schema = "operacoes",
         uniqueConstraints = {
                 @UniqueConstraint(columnNames = {"missao_id", "aventureiro_id"})
         }
@@ -23,17 +23,18 @@ import java.time.LocalDateTime;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Participacao {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @EmbeddedId
+    private ParticipacaoId id;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "missao_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @MapsId("missaoId")
+    @JoinColumn(name = "missao_id", nullable = false)
     @NotNull
     private Missao missao;
 
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "aventureiro_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @MapsId("aventureiroId")
+    @JoinColumn(name = "aventureiro_id", nullable = false)
     @NotNull
     private Aventureiro aventureiro;
 
@@ -42,7 +43,7 @@ public class Participacao {
     @NotNull
     private PapelMissao papel;
 
-    @Column(name = "recompensa")
+    @Column(name = "recompensa_ouro")
     @DecimalMin(value = "0.0", inclusive = true)
     private BigDecimal recompensa;
 

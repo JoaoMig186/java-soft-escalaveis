@@ -108,7 +108,7 @@ public class AventureiroService {
         Long quantidadeParticipacoes = repository.contarParticipacoesPorAventureiroId(id);
 
         Participacao ultimaParticipacao = participacaoRepository
-                .findFirstByAventureiroIdOrderByDataRegistroDesc(id)
+                .findFirstByAventureiro_IdOrderByDataRegistroDesc(id)
                 .orElse(null);
         return toDetalheResponse(aventureiro, quantidadeParticipacoes, ultimaParticipacao);
     }

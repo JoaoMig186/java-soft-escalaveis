@@ -35,7 +35,7 @@ class ParticipacaoConsultaTest {
     @Test
     @DisplayName("Deve retornar a ultima participacao do aventureiro corretamente")
     void deveRetornarUltimaParticipacaoAventureiro() {
-        Optional<Participacao> resultado = participacaoRepository.findFirstByAventureiroIdOrderByDataRegistroDesc(1L);
+        Optional<Participacao> resultado = participacaoRepository.findFirstByAventureiro_IdOrderByDataRegistroDesc(1L);
         assertThat(resultado).isNotNull();
         assertThat(resultado).isNotEmpty();
     }

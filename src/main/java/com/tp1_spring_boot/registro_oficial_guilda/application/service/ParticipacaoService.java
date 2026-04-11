@@ -4,6 +4,7 @@ import com.tp1_spring_boot.registro_oficial_guilda.application.service.exception
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.Aventureiro;
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.Missao;
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.Participacao;
+import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.ParticipacaoId;
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.enums.PapelMissao;
 import com.tp1_spring_boot.registro_oficial_guilda.domain.entity.enums.StatusMissao;
 import com.tp1_spring_boot.registro_oficial_guilda.dto.response.RankingParticipacaoResponse;
@@ -35,7 +36,7 @@ public class ParticipacaoService {
         this.participacaoRepository = participacaoRepository;
     }
 
-    public Long adicionarParticipacao(
+    public ParticipacaoId adicionarParticipacao(
             Long missaoId,
             Long aventureiroId,
             PapelMissao papel,
@@ -52,7 +53,7 @@ public class ParticipacaoService {
         validarRegras(missao, aventureiro);
 
         boolean jaExiste = participacaoRepository
-                .existsByMissaoIdAndAventureiroId(missaoId, aventureiroId);
+                .existsByMissao_IdAndAventureiro_Id(missaoId, aventureiroId);
 
         if (jaExiste) {
             throw new IllegalStateException("Aventureiro já participa desta missão.");

@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Min;
 import lombok.*;
 
 @Entity
-@Table(name = "companheiros", schema = "aventura")
+@Table(name = "companheiro", schema = "operacoes")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Companheiro {
@@ -27,7 +27,7 @@ public class Companheiro {
     @Column(nullable = false)
     private EspecieCompanheiro especie;
 
-    @Column(nullable = false)
+    @Column(name= "indice_lealdade", nullable = false)
     @Min(0)
     @Max(100)
     private Integer lealdade;
